@@ -1,0 +1,276 @@
+/* JobTracker Pro — Content Script Widget Styles */
+/* Scoped with #jt- prefix to avoid page style conflicts */
+
+#jt-fab {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 2147483647;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #2d3436;
+}
+
+#jt-fab * {
+  box-sizing: border-box;
+}
+
+/* FAB Button */
+#jt-fab-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: #6C5CE7;
+  color: #ffffff;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 4px 16px rgba(108, 92, 231, 0.4);
+  transition: all 0.3s ease;
+  user-select: none;
+}
+
+#jt-fab-btn:hover {
+  background: #5a4bd1;
+  box-shadow: 0 6px 24px rgba(108, 92, 231, 0.5);
+  transform: translateY(-2px);
+}
+
+#jt-fab-btn.jt-saved {
+  background: #00b894;
+  box-shadow: 0 4px 16px rgba(0, 184, 148, 0.4);
+}
+
+#jt-fab-btn span {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Panel */
+#jt-panel {
+  position: absolute;
+  bottom: 56px;
+  right: 0;
+  width: 420px;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+  animation: jt-slideUp 0.25s ease;
+  border: 1px solid #e0e0e0;
+}
+
+@keyframes jt-slideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.jt-hidden {
+  display: none !important;
+}
+
+/* Panel Header */
+.jt-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: #f8f9fa;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.jt-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.jt-panel-header strong {
+  font-size: 14px;
+  font-weight: 700;
+  color: #2d3436;
+}
+
+.jt-panel-header button {
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  color: #636e72;
+  padding: 0 4px;
+  line-height: 1;
+  border-radius: 4px;
+}
+
+.jt-panel-header button:hover {
+  color: #e74c3c;
+  background: rgba(231, 76, 60, 0.1);
+}
+
+/* Panel Body */
+.jt-panel-body {
+  padding: 16px;
+  max-height: 440px;
+  overflow-y: auto;
+}
+
+.jt-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 0;
+}
+
+.jt-row .jt-field {
+  flex: 1;
+}
+
+.jt-field {
+  margin-bottom: 10px;
+}
+
+.jt-field.jt-full {
+  width: 100%;
+}
+
+.jt-field label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #636e72;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  margin-bottom: 4px;
+}
+
+.jt-field input,
+.jt-field select,
+.jt-field textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: inherit;
+  color: #2d3436;
+  background: #ffffff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+
+.jt-field input:focus,
+.jt-field select:focus,
+.jt-field textarea:focus {
+  border-color: #6C5CE7;
+  box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.12);
+}
+
+.jt-field textarea {
+  resize: vertical;
+  min-height: 40px;
+}
+
+.jt-field select {
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23636e72' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 28px;
+}
+
+/* Save Button */
+.jt-save-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px;
+  background: #6C5CE7;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  margin-top: 4px;
+  font-family: inherit;
+}
+
+.jt-save-btn:hover {
+  background: #5a4bd1;
+}
+
+.jt-save-btn:active {
+  transform: scale(0.98);
+}
+
+.jt-save-btn:disabled {
+  background: #a29bfe;
+  cursor: not-allowed;
+}
+
+.jt-save-btn svg {
+  stroke: #ffffff;
+}
+
+/* Success */
+.jt-success {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px;
+  background: rgba(0, 184, 148, 0.1);
+  border: 1.5px solid #00b894;
+  border-radius: 10px;
+  color: #00b894;
+  font-weight: 600;
+  font-size: 14px;
+  margin-top: 4px;
+  animation: jt-fadeIn 0.3s ease;
+}
+
+.jt-success svg {
+  stroke: #00b894;
+}
+
+@keyframes jt-fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Shake animation for validation */
+@keyframes jt-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-4px); }
+}
+
+.jt-shake {
+  animation: jt-shake 0.4s ease;
+}
+
+/* Scrollbar */
+.jt-panel-body::-webkit-scrollbar { width: 4px; }
+.jt-panel-body::-webkit-scrollbar-track { background: transparent; }
+.jt-panel-body::-webkit-scrollbar-thumb { background: #ddd; border-radius: 4px; }
+
+/* Responsive — smaller screens */
+@media (max-width: 500px) {
+  #jt-panel {
+    width: calc(100vw - 48px);
+    right: 0;
+  }
+  .jt-row {
+    flex-direction: column;
+    gap: 0;
+  }
+}

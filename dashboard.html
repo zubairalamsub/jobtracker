@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobTracker Pro — Dashboard</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Top Navigation -->
+    <nav class="navbar">
+      <div class="nav-left">
+        <div class="logo">
+          <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+            <rect width="64" height="64" rx="14" fill="#6C5CE7"/>
+            <path d="M20 18h24a2 2 0 012 2v24a2 2 0 01-2 2H20a2 2 0 01-2-2V20a2 2 0 012-2z" stroke="#fff" stroke-width="2.5" fill="none"/>
+            <path d="M26 28l4 4 8-8" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h1>JobTracker Pro</h1>
+        </div>
+      </div>
+      <div class="nav-center">
+        <div class="view-toggle">
+          <button class="view-btn active" data-view="board" title="Kanban Board">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+            Board
+          </button>
+          <button class="view-btn" data-view="stats" title="Statistics">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+            Stats
+          </button>
+        </div>
+      </div>
+      <div class="nav-right">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input type="text" id="searchInput" placeholder="Search jobs...">
+        </div>
+        <div class="filter-group">
+          <select id="filterStatus">
+            <option value="">All Statuses</option>
+            <option value="wishlist">Wishlist</option>
+            <option value="applied">Applied</option>
+            <option value="screening">Screening</option>
+            <option value="interviewing">Interviewing</option>
+            <option value="offer">Offer</option>
+            <option value="accepted">Accepted</option>
+            <option value="rejected">Rejected</option>
+          </select>
+        </div>
+        <button id="btnAddJob" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add Job
+        </button>
+        <div class="nav-actions">
+          <button id="btnExport" class="btn-icon" title="Export Data">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </button>
+          <button id="btnImport" class="btn-icon" title="Import Data">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17,8 12,3 7,8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </button>
+          <button id="btnTheme" class="btn-icon" title="Toggle Dark Mode">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Board View -->
+    <div id="boardView" class="board-view">
+      <div class="kanban-board" id="kanbanBoard"></div>
+    </div>
+
+    <!-- Stats View -->
+    <div id="statsView" class="stats-view hidden">
+      <div class="stats-grid">
+        <div class="stat-card stat-card-large">
+          <h3>Pipeline Overview</h3>
+          <div class="pipeline-chart" id="pipelineChart"></div>
+        </div>
+        <div class="stat-card">
+          <h3>Total Applications</h3>
+          <div class="big-number" id="bigTotal">0</div>
+        </div>
+        <div class="stat-card">
+          <h3>Response Rate</h3>
+          <div class="big-number" id="bigResponse">0%</div>
+          <div class="stat-sub">Moved past Applied</div>
+        </div>
+        <div class="stat-card">
+          <h3>Active Applications</h3>
+          <div class="big-number" id="bigActive">0</div>
+          <div class="stat-sub">Screening + Interviewing</div>
+        </div>
+        <div class="stat-card stat-card-large">
+          <h3>Weekly Applications</h3>
+          <div class="weekly-chart" id="weeklyChart"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Job Detail Modal -->
+    <div id="jobModal" class="modal-overlay hidden">
+      <div class="modal">
+        <div class="modal-header">
+          <h2 id="modalTitle">Job Details</h2>
+          <div class="modal-actions">
+            <button id="modalDelete" class="btn-danger" title="Delete Job">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3,6 5,6 21,6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
+            </button>
+            <button id="modalClose" class="btn-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+      </div>
+    </div>
+
+    <!-- Add/Edit Job Modal -->
+    <div id="addModal" class="modal-overlay hidden">
+      <div class="modal">
+        <div class="modal-header">
+          <h2 id="addModalTitle">Add New Job</h2>
+          <button id="addModalClose" class="btn-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <form id="addJobForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="addCompany">Company *</label>
+                <input type="text" id="addCompany" required>
+              </div>
+              <div class="form-group">
+                <label for="addPosition">Position *</label>
+                <input type="text" id="addPosition" required>
+              </div>
+              <div class="form-group">
+                <label for="addLocation">Location</label>
+                <input type="text" id="addLocation" placeholder="City or Remote">
+              </div>
+              <div class="form-group">
+                <label for="addSalary">Salary Range</label>
+                <input type="text" id="addSalary" placeholder="e.g. $80k-$100k">
+              </div>
+              <div class="form-group">
+                <label for="addUrl">Job URL</label>
+                <input type="url" id="addUrl">
+              </div>
+              <div class="form-group">
+                <label for="addStatus">Status</label>
+                <select id="addStatus">
+                  <option value="wishlist">Wishlist</option>
+                  <option value="applied" selected>Applied</option>
+                  <option value="screening">Screening</option>
+                  <option value="interviewing">Interviewing</option>
+                  <option value="offer">Offer</option>
+                  <option value="accepted">Accepted</option>
+                  <option value="rejected">Rejected</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="addDate">Date Applied</label>
+                <input type="date" id="addDate">
+              </div>
+              <div class="form-group">
+                <label for="addContact">Contact Person</label>
+                <input type="text" id="addContact">
+              </div>
+              <div class="form-group">
+                <label for="addFollowUp">Follow-Up Date</label>
+                <input type="date" id="addFollowUp">
+              </div>
+              <div class="form-group">
+                <label for="addResume">Resume Version</label>
+                <input type="text" id="addResume" placeholder="e.g. v2-frontend">
+              </div>
+              <div class="form-group full-width">
+                <label for="addTags">Tags (comma separated)</label>
+                <input type="text" id="addTags" placeholder="remote, startup, urgent">
+              </div>
+              <div class="form-group full-width">
+                <label for="addNote">Initial Note</label>
+                <textarea id="addNote" rows="3" placeholder="Any notes about this application..."></textarea>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="button" id="addModalCancel" class="btn-secondary">Cancel</button>
+              <button type="submit" class="btn-primary">Save Job</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Export Modal -->
+    <div id="exportModal" class="modal-overlay hidden">
+      <div class="modal modal-small">
+        <div class="modal-header">
+          <h2>Export Data</h2>
+          <button class="btn-icon export-close">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="modal-body" style="display:flex;gap:12px;padding:20px;">
+          <button id="exportJSON" class="btn-primary" style="flex:1;">Export JSON</button>
+          <button id="exportCSV" class="btn-primary" style="flex:1;background:#00b894;">Export CSV</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hidden file input for import -->
+    <input type="file" id="importFile" accept=".json" style="display:none;">
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

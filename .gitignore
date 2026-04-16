@@ -1,0 +1,7 @@
+node_modules/
+backend/.env
+backend/node_modules/
+icons/generate.js
+icons/generate-icons.html
+*.log
+.claude/

@@ -1,0 +1,16 @@
+{
+  "name": "jobtracker-api",
+  "version": "1.0.0",
+  "description": "Backend API for JobTracker Pro Chrome Extension",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "db:init": "node db-init.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.0",
+    "pg": "^8.13.0"
+  }
+}

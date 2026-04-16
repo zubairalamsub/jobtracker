@@ -1,0 +1,72 @@
+{
+  "manifest_version": 3,
+  "name": "JobTracker Pro",
+  "version": "1.0.0",
+  "description": "Personal job application tracker with Kanban board, notes, reminders, and progress analytics.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "alarms",
+    "notifications"
+  ],
+  "host_permissions": [
+    "http://localhost:3456/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "js/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.linkedin.com/jobs/*",
+        "*://*.linkedin.com/job/*",
+        "*://*.indeed.com/viewjob*",
+        "*://*.indeed.com/jobs*",
+        "*://*.indeed.com/rc/*",
+        "*://*.glassdoor.com/job-listing/*",
+        "*://*.glassdoor.com/Job/*",
+        "*://*.ziprecruiter.com/jobs/*",
+        "*://*.monster.com/job-openings/*",
+        "*://*.dice.com/job-detail/*",
+        "*://*.naukri.com/job-listings-*",
+        "*://*.lever.co/*",
+        "*://*.greenhouse.io/jobs/*",
+        "*://*.workday.com/*/job/*",
+        "*://*.myworkdayjobs.com/*/job/*",
+        "*://*.smartrecruiters.com/*/job/*",
+        "*://*.jobs.lever.co/*",
+        "*://*.boards.greenhouse.io/*"
+      ],
+      "js": ["js/content.js"],
+      "css": ["css/content.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["js/content-detect.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["css/content.css", "js/content.js", "icons/icon128.png"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' http://localhost:3456"
+  }
+}
