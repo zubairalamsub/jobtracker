@@ -10,7 +10,8 @@
     "notifications"
   ],
   "host_permissions": [
-    "http://localhost:3456/*"
+    "http://localhost:3456/*",
+    "https://jobtracker-api.onrender.com/*"
   ],
   "action": {
     "default_popup": "popup.html",
@@ -67,6 +68,6 @@
     }
   ],
   "content_security_policy": {
-    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' http://localhost:3456"
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' http://localhost:3456 https://jobtracker-api.onrender.com"
   }
 }

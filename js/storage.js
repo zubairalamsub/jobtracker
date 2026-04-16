@@ -1,10 +1,37 @@
 // storage.js — Storage layer with PostgreSQL API backend + local cache fallback
 // Tries API first, falls back to chrome.storage.local
 
-const API_BASE = 'http://localhost:3456/api';
+// Default to Render deployed URL; falls back to localhost for dev
+const API_BASE_URLS = [
+  'https://jobtracker-api.onrender.com/api',
+  'http://localhost:3456/api'
+];
+
+let _activeApiBase = null; // resolved on first call
+
+async function resolveApiBase() {
+  if (_activeApiBase) return _activeApiBase;
+  // Check saved preference first
+  const data = await chrome.storage.local.get('apiBase');
+  if (data.apiBase) { _activeApiBase = data.apiBase; return _activeApiBase; }
+  // Probe each URL
+  for (const base of API_BASE_URLS) {
+    try {
+      const res = await fetch(`${base}/health`, { signal: AbortSignal.timeout(3000) });
+      if (res.ok) {
+        _activeApiBase = base;
+        await chrome.storage.local.set({ apiBase: base });
+        return base;
+      }
+    } catch (e) { /* try next */ }
+  }
+  return null; // all offline
+}
 
 async function apiFetch(path, options = {}) {
-  const res = await fetch(`${API_BASE}${path}`, {
+  const base = await resolveApiBase();
+  if (!base) throw new Error('API unavailable');
+  const res = await fetch(`${base}${path}`, {
     headers: { 'Content-Type': 'application/json' },
     ...options
   });
