@@ -25,6 +25,11 @@ const pool = new Pool({
   ssl: { rejectUnauthorized: false }
 });
 
+// Root
+app.get('/', (req, res) => {
+  res.json({ name: 'JobTracker Pro API', status: 'running', docs: '/api/health' });
+});
+
 // Health check
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
